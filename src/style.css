@@ -1,0 +1,258 @@
+:root {
+  --ink: #192126;
+  --muted: #5d6b73;
+  --paper: rgba(255, 250, 244, 0.9);
+  --paper-strong: rgba(255, 255, 255, 0.96);
+  --line: rgba(25, 33, 38, 0.12);
+  --accent: #006a6a;
+  --accent-strong: #004f4f;
+  --warn: #b42318;
+  --shadow: 0 24px 64px rgba(20, 34, 38, 0.14);
+  --heading: 'Bahnschrift', 'Aptos Display', 'Segoe UI', sans-serif;
+  --body: 'Aptos', 'Segoe UI', sans-serif;
+
+  font: 16px/1.5 var(--body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(0, 106, 106, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(229, 122, 68, 0.18), transparent 24%),
+    linear-gradient(180deg, #f7f1e8 0%, #efe3d1 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+p,
+dl,
+dt,
+dd {
+  margin: 0;
+}
+
+#app {
+  min-height: 100svh;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.hero-card,
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.hero-card {
+  padding: 40px;
+}
+
+.eyebrow,
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  line-height: 0.95;
+  margin-top: 14px;
+  max-width: 10ch;
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin-top: 6px;
+}
+
+.lede {
+  margin-top: 22px;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.meta-grid article,
+.profile-row {
+  background: var(--paper-strong);
+  border: 1px solid rgba(25, 33, 38, 0.08);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.meta-grid span,
+.profile-row dt {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.meta-grid strong,
+.profile-row dd {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.primary,
+.secondary {
+  border-radius: 999px;
+  border: 0;
+  padding: 14px 22px;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #0c8a8a 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(0, 106, 106, 0.24);
+}
+
+.secondary {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  border: 1px solid rgba(25, 33, 38, 0.12);
+}
+
+.primary:hover,
+.secondary:hover {
+  transform: translateY(-1px);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.status {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.error {
+  margin-top: 10px;
+  color: var(--warn);
+}
+
+.panel {
+  padding: 28px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(93, 107, 115, 0.12);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.badge.live {
+  background: rgba(0, 106, 106, 0.12);
+  color: var(--accent-strong);
+}
+
+.profile-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.empty-state {
+  margin-top: 24px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px dashed rgba(25, 33, 38, 0.18);
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--muted);
+}
+
+.empty-state small {
+  display: block;
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+    width: min(100%, calc(100% - 24px));
+    padding: 20px 0 28px;
+  }
+
+  .hero-card,
+  .panel {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

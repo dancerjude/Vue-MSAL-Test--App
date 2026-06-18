@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Vue App",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -- --host localhost --port 5173 --strictPort",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Local:\\s+(https?://localhost:5173)",
+        "uriFormat": "http://localhost:5173",
+        "action": "debugWithChrome"
+      }
+    }
+  ]
+}

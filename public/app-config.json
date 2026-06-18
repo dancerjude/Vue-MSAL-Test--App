@@ -1,0 +1,7 @@
+{
+  "clientId": "YOUR-CLIENT-ID-HERE",
+  "tenantId": "YOUR-TENANT-ID-HERE",
+  "redirectUri": "http://localhost:5173",
+  "popupRedirectUri": "http://localhost:5173/auth-callback.html",
+  "scopes": ["openid", "profile", "email", "User.Read"]
+}
